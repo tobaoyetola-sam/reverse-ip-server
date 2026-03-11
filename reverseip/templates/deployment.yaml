@@ -1,0 +1,51 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "reverseip.fullname" . }}
+  labels:
+    app.kubernetes.io/name: {{ include "reverseip.name" . }}
+    helm.sh/chart: {{ include "reverseip.chart" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/version: {{ .Chart.AppVersion }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+    app_name: {{ include "reverseip.name" . }}
+    
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "reverseip.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app_name: {{ include "reverseip.name" . }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "reverseip.name" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app_name: {{ include "reverseip.name" . }}
+    spec:    
+      serviceAccountName: {{ .Values.serviceAccountName }}
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: "DB_HOST"
+              value: "{{ .Values.env.dbHost }}"
+            - name: "DB_USER"
+              value: "{{ .Values.env.dbUser }}"
+            - name: "DB_PASSWORD"
+              value: "{{ .Values.env.dbPassword }}"
+            - name: "DB_NAME"
+              value: "{{ .Values.env.dbName }}"
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          resources:
+            limits:
+              memory: {{ .Values.resources.limits.memory }}
+            requests:
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}

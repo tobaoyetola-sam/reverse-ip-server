@@ -1,0 +1,22 @@
+app-name: reverse-ip-server
+replicaCount: 1
+
+image:
+  repository: "339712727128.dkr.ecr.us-east-2.amazonaws.com/reverse-ip-server"
+  tag: "latest"
+  pullPolicy: Always
+
+serviceAccountName: reverse-ip-server
+
+env:
+  dbHost: "carbon-test.cjw8444k8a49.us-east-2.rds.amazonaws.com"
+  dbUser: "admin"
+  dbPassword: "yJhYBY8IONa6SuekZZhT"
+  dbName: "carbon-test"
+
+resources:
+  limits:
+    memory: "1000Mi"
+  requests:
+    cpu: "1000m"
+    memory: "1000Mi"

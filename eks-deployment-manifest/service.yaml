@@ -1,0 +1,23 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reverse-ip-server-reverseip
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: /
+  labels:
+    app.kubernetes.io/name: reverseip
+    app.kubernetes.io/instance: reverse-ip-server-new
+    app_name: reverseip
+    app.kubernetes.io/version: "0.0.1"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: reverseip
+    app.kubernetes.io/instance: reverse-ip-server-new
+    app_name: reverseip
